@@ -1,78 +1,138 @@
-<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
-<title>Tashrif ke message korun</title><meta name="theme-color" content="#0284c7">
+<!doctype html><html lang="bn" data-p="sky"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Message Tashrif</title><meta name="theme-color" content="#0284c7">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230284c7'/%3E%3Cpath d='M7 9h18v12H14l-5 4v-4H7z' fill='white'/%3E%3C/svg%3E">
 <style>
-:root{--bg:#f0f7fc;--card:#fff;--ink:#102a3a;--mut:#5d7583;--line:#d6e6f0;--a:#0369a1;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0b151c;--card:#13222c;--ink:#e6f1f8;--mut:#8ea6b4;--line:#233946;--a:#0284c7}}
-*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:16px/1.45 system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
-#app{max-width:560px;height:100%;margin:auto;display:flex;flex-direction:column;background:var(--card)}
-header{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--a);color:#fff}header div{flex:1}header small{display:block;opacity:.85}
-header button{background:none;border:1px solid #fff8;color:#fff}
-button,input,textarea{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
-button{cursor:pointer}.go{background:var(--a);color:#fff;border:0}
-#list{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
-.m{max-width:82%;padding:9px 13px;border-radius:16px;background:var(--bg);border:1px solid var(--line);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
-.m.me{align-self:flex-end;background:var(--a);color:#fff;border:0}.m small{display:block;font-size:11px;opacity:.7}
-.row{text-align:left;width:100%}.row small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.new{border:2px solid var(--a);font-weight:700}
-.empty{margin:auto;text-align:center;color:var(--mut)}
-#name{margin:8px 10px 0}form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}textarea{flex:1;resize:none}[hidden]{display:none!important}
+:root{--bg:#eef6fb;--card:#fff;--ink:#102a3a;--mut:#5d7583;--line:#d8e6ee;--a:#0369a1}
+[data-p=coffee]{--bg:#f6f0ea;--ink:#33241a;--mut:#7d6a5c;--line:#e8dccf;--a:#7b4a2a}
+[data-t=dark]{--bg:#0e171e;--card:#16232d;--ink:#e8f1f7;--mut:#94aaba;--line:#263b49;color-scheme:dark}
+[data-t=dark][data-p=coffee]{--bg:#17110d;--card:#221a14;--ink:#f3ebe4;--mut:#b3a092;--line:#3a2d23;--a:#9a6038}
+*{box-sizing:border-box;margin:0}[hidden]{display:none!important}html,body{height:100%}body{font:16px/1.5 system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+#app{max-width:620px;height:100vh;height:100dvh;margin:auto;display:flex;flex-direction:column;background:var(--card);box-shadow:0 0 40px #0001}
+header{display:flex;gap:6px;align-items:center;padding:10px;background:var(--a);color:#fff}#who{flex:1;min-width:0}#who b,#who small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#who small{opacity:.85}
+button,input,textarea,select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 12px;min-width:0}button{cursor:pointer;flex:none}
+header button{background:#ffffff22;border:0;color:#fff;padding:6px 10px;font-size:14px}.go{background:var(--a);color:#fff;border:0}
+.bar{display:flex;gap:8px;padding:8px 10px}.bar>input{flex:1;width:100%}
+#list{flex:1;min-height:0;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.m{max-width:82%;flex:none;padding:8px 13px;border-radius:18px 18px 18px 5px;background:var(--card);border:1px solid var(--line);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere;animation:up .2s}
+.m.me{align-self:flex-end;background:var(--a);color:#fff;border:0;border-radius:18px 18px 5px 18px}.m small{display:block;font-size:11px;opacity:.7;text-align:right}.m img{display:block;max-width:100%;max-height:280px;border-radius:10px}
+.day,.note{align-self:center;font-size:13px;color:var(--mut);text-align:center}.note{margin:auto}
+.row{display:block;width:100%;text-align:left;flex:none}.row small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row.new{border:2px solid var(--a);font-weight:700}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0}.chips button{padding:4px 11px;border-radius:30px}
+#f{display:flex;gap:6px;align-items:flex-end;padding:8px 10px calc(10px + env(safe-area-inset-bottom));}#t{flex:1;width:100%;resize:none;max-height:120px}
+dialog{margin:auto;border:0;border-radius:18px;padding:18px;width:min(92vw,380px);background:var(--card);color:var(--ink)}dialog::backdrop{background:#0008}dialog label{display:block;margin:0 0 10px;font-size:14px}dialog label input,dialog label textarea{display:block;width:100%}
+@media(max-width:420px){header{gap:4px;padding:8px}header button{padding:5px 8px}}@keyframes up{from{opacity:0;transform:translateY(6px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><div id="app">
-<header><button id="back" hidden>←</button><div><b id="title">Tashrif Ahammed</b><small id="sub">Login lagbe na, sorasori message din</small></div><button id="out" hidden>Logout</button></header>
-<input id="name" maxlength="40" placeholder="Apnar nam (na dileo cholbe)">
-<div id="list"><div class="empty">Ektu opekkha korun...</div></div>
-<form id="f"><textarea id="t" rows="1" maxlength="1000" placeholder="Message likhun..." aria-label="Message"></textarea><button class="go" id="send" disabled>Pathan</button></form>
+<header><button id="back" hidden>←</button><div id="who"><b id="title">Tashrif Ahammed</b><small id="sub"></small></div><button id="lang"></button><button id="theme">🌓</button><button id="color">🎨</button><button id="set" hidden>⚙</button><button id="out" hidden>⏻</button></header>
+<div class="bar" id="namebar"><input id="name" maxlength="40" data-ph="name"></div>
+<div id="tools" hidden><div class="bar"><input id="search" data-ph="search"><button id="unread" data-k="unread"></button></div></div>
+<div class="bar" id="acts" hidden><button id="block"></button><button id="del" data-k="del"></button></div>
+<div id="list"></div>
+<div id="compose" hidden><div class="chips" id="chips"></div><form id="f"><button type="button" id="pic">📷</button><input type="file" id="file" accept="image/*" hidden><textarea id="t" rows="1" maxlength="1000" data-ph="type"></textarea><button class="go" data-k="send"></button></form></div>
 </div>
+<dialog id="dlg"><form method="dialog"><label><span data-k="myname"></span><input id="sName" maxlength="40"></label><label><span data-k="status"></span><input id="sStatus" maxlength="80"></label><label><span data-k="welcome"></span><textarea id="sWelcome" rows="3" maxlength="300"></textarea></label><button class="go" value="ok" data-k="save"></button> <button value="no" data-k="cancel"></button></form></dialog>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script src="config.js"></script>
 <script>
-const $=id=>document.getElementById(id),admin=location.hash==='#admin';
+const L={bn:{name:'আপনার নাম (ঐচ্ছিক)',type:'মেসেজ লিখুন…',send:'পাঠান',sub:'লগইন ছাড়াই সরাসরি মেসেজ দিন',hello:'আসসালামু আলাইকুম! যা বলতে চান লিখুন। উত্তর এখানেই পাবেন।',wait:'একটু অপেক্ষা করুন…',err:'সমস্যা হয়েছে। ইন্টারনেট দেখে পেজটি আবার লোড করুন।',fail:'মেসেজ যায়নি। আবার চেষ্টা করুন।',blocked:'এই চ্যাটে মেসেজ পাঠানো বন্ধ আছে।',inbox:'ইনবক্স',all:'সব মেসেজ',none:'কোনো মেসেজ নেই',search:'নাম বা মেসেজ খুঁজুন',unread:'না পড়া',anon:'অজ্ঞাত',reply:'উত্তর দিন',block:'ব্লক করুন',unblock:'আনব্লক করুন',del:'চ্যাট মুছুন',sure:'আবার চাপলে মুছে যাবে',login:'গুগল দিয়ে অ্যাডমিন লগইন',wrong:'এটি অ্যাডমিন অ্যাকাউন্ট নয়। অন্য অ্যাকাউন্ট দিন',myname:'আপনার নাম',status:'নামের নিচের লেখা',welcome:'স্বাগত বার্তা',save:'সেভ',cancel:'বাতিল',seen:'দেখেছেন',newm:'নতুন মেসেজ',quick:['ধন্যবাদ!','একটু পরে জানাচ্ছি।','ঠিক আছে 👍']},
+en:{name:'Your name (optional)',type:'Write a message…',send:'Send',sub:'Message me directly, no login needed',hello:'Hello! Write anything you want to say. You will get the reply here.',wait:'Please wait…',err:'Something went wrong. Check your internet and reload.',fail:'Message not sent. Please try again.',blocked:'Messaging is turned off for this chat.',inbox:'Inbox',all:'All messages',none:'No messages',search:'Search name or message',unread:'Unread',anon:'Anonymous',reply:'Write a reply',block:'Block',unblock:'Unblock',del:'Delete chat',sure:'Tap again to delete',login:'Admin login with Google',wrong:'Not the admin account. Use another one',myname:'Your name',status:'Line under your name',welcome:'Welcome message',save:'Save',cancel:'Cancel',seen:'Seen',newm:'New message',quick:['Thank you!','I will get back to you soon.','Okay 👍']}};
+const $=id=>document.getElementById(id),admin=location.hash==='#admin',root=document.documentElement;
+const get=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let lang=get('lang','bn'),cfg={},chat=null,meta={},msgs=null,chats=null,view='wait',onlyNew=false,subs=[],top1=null,count=-1,sending=false;
+const T=k=>L[lang][k];
+root.dataset.p=get('p','sky');root.dataset.t=get('t',matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
 const app=admin?firebase.initializeApp(window.FB,'admin'):firebase.initializeApp(window.FB);
 const auth=app.auth(),db=app.firestore(),now=()=>firebase.firestore.FieldValue.serverTimestamp();
-let chat=null,stop=null;
-function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;e.textContent=text||'';return e}
-function empty(text){$('list').replaceChildren(el('div','empty',text))}
-function fail(e){console.error(e);empty('Somossa hoyeche. Internet check kore page reload korun.')}
+const doc=id=>db.collection('chats').doc(id),ms=x=>x&&x.toMillis?x.toMillis():0;
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls||'';e.textContent=text||'';return e}
+const loc=()=>lang==='bn'?'bn-BD':'en-GB';
+const who=(c,id)=>c.name||T('anon')+' '+id.slice(0,4);
+function toast(x){const n=el('div','day',x);$('list').append(n);$('list').scrollTop=1e9}
+function render(){
+  root.lang=lang;$('lang').textContent=lang==='bn'?'EN':'বাং';
+  document.querySelectorAll('[data-k]').forEach(e=>e.textContent=T(e.dataset.k));
+  document.querySelectorAll('[data-ph]').forEach(e=>e.placeholder=T(e.dataset.ph));
+  const inChat=view==='chat';
+  $('namebar').hidden=admin||!inChat;$('tools').hidden=view!=='inbox';$('acts').hidden=!(admin&&inChat);$('back').hidden=!(admin&&inChat);$('compose').hidden=!inChat;
+  $('set').hidden=$('out').hidden=!(admin&&(view==='inbox'||inChat));
+  $('unread').className=onlyNew?'go':'';$('block').textContent=T(meta.blocked?'unblock':'block');
+  $('chips').replaceChildren(...(admin?T('quick'):['👋','😊','👍','❤️','🙏']).map(q=>{const b=el('button','',q);b.type='button';b.onclick=()=>{$('t').value+=q;$('t').focus()};return b}));
+  const name=cfg.name||'Tashrif Ahammed';
+  $('title').textContent=!admin?name:inChat?who(meta,chat):T('inbox');
+  $('sub').textContent=!admin?cfg.status||T('sub'):inChat?T('reply'):T('all');
+  const box=$('list');
+  if(view==='wait'||view==='err')return box.replaceChildren(el('div','note',T(view)));
+  if(view==='login'){const b=el('button','go',T(auth.currentUser?'wrong':'login'));b.style.margin='auto';b.onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).catch(()=>auth.signInWithRedirect(p))};return box.replaceChildren(b)}
+  if(view==='inbox'){
+    const q=$('search').value.toLowerCase();
+    const rows=(chats||[]).filter(d=>{const c=d.data();return(!onlyNew||c.unread)&&(who(c,d.id)+' '+(c.last||'')).toLowerCase().includes(q)}).map(d=>{const c=d.data(),b=el('button','row'+(c.unread?' new':''),(c.blocked?'🚫 ':'')+who(c,d.id));b.append(el('small','',c.last));b.onclick=()=>open(d.id);return b});
+    return rows.length?box.replaceChildren(...rows):box.replaceChildren(el('div','note',T('none')));
+  }
+  const out=[];let day='';
+  if(!admin)out.push(el('div','m',cfg.welcome||T('hello')));
+  (msgs||[]).forEach(m=>{const at=m.at?m.at.toDate():new Date(),d=at.toLocaleDateString(loc(),{day:'numeric',month:'long'});
+    if(d!==day){day=d;out.push(el('div','day',d))}
+    const mine=(m.from==='admin')===admin,b=el('div','m'+(mine?' me':''));
+    if(m.img&&m.img.startsWith('data:image/')){const i=el('img');i.src=m.img;i.alt='photo';i.onload=()=>box.scrollTop=1e9;b.append(i)}
+    if(m.text)b.append(el('span','',m.text));
+    const seen=mine&&ms(meta[admin?'userSeen':'adminSeen'])>=ms(m.at)&&ms(m.at);
+    b.append(el('small','',at.toLocaleTimeString(loc(),{hour:'numeric',minute:'2-digit'})+(mine?(seen?' ✓✓ '+T('seen'):' ✓'):'')));out.push(b)});
+  if(meta.blocked&&!admin)out.push(el('div','day',T('blocked')));
+  box.replaceChildren(...out);box.scrollTop=1e9;
+}
+function markSeen(){
+  if(view!=='chat'||document.hidden||!msgs)return;
+  const last=[...msgs].reverse().find(m=>(m.from==='admin')!==admin),key=admin?'adminSeen':'userSeen';
+  if(!last||!ms(last.at)||ms(meta[key])>=ms(last.at))return;
+  const u={[key]:now()};if(admin)u.unread=false;doc(chat).update(u).catch(()=>{});
+}
+function beep(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();g.gain.value=.05;o.connect(g).connect(c.destination);o.frequency.value=740;o.start();o.stop(c.currentTime+.15)}catch(e){}if(document.hidden)document.title='● '+T('newm')}
+const stop=()=>{subs.forEach(f=>f());subs=[]};
+const fail=e=>{console.error(e);view='err';render()};
 function open(id){
-  if(stop)stop();chat=id;$('f').hidden=false;$('send').disabled=false;
-  stop=db.collection('chats').doc(id).collection('msgs').orderBy('at').limitToLast(200).onSnapshot(s=>{
-    if(s.empty)return empty('Ja bolte chan likhe pathan. Reply ekhanei pabEN.'.replace('pabEN','paben'));
-    $('list').replaceChildren(...s.docs.map(d=>{const m=d.data(),b=el('div','m'+((m.from==='admin')===admin?' me':''),m.text);
-      const at=m.at?m.at.toDate():new Date();b.append(el('small','',(m.from==='admin'?'Tashrif · ':'')+at.toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})));return b}));
-    $('list').scrollTop=$('list').scrollHeight;
-    if(admin)db.collection('chats').doc(id).update({unread:false}).catch(()=>{});
-  },fail);
+  stop();chat=id;meta={};msgs=null;view='chat';count=-1;render();
+  subs.push(doc(id).onSnapshot(s=>{meta=s.data()||{};render();markSeen()},fail));
+  subs.push(doc(id).collection('msgs').orderBy('at').limitToLast(100).onSnapshot(s=>{
+    msgs=s.docs.map(d=>d.data());const n=msgs.filter(m=>(m.from==='admin')!==admin).length;
+    const lastId=s.docs.length?s.docs[s.docs.length-1].id:'';if(count>=0&&lastId!==top1&&msgs.length&&(msgs[msgs.length-1].from==='admin')!==admin)beep();top1=lastId;count=n;render();markSeen()},fail));
 }
 function inbox(){
-  if(stop)stop();chat=null;$('f').hidden=true;$('back').hidden=true;$('title').textContent='Inbox';$('sub').textContent='Sob message';
-  stop=db.collection('chats').orderBy('updated','desc').limit(200).onSnapshot(s=>{
-    if(s.empty)return empty('Ekhono kono message ase ni.');
-    $('list').replaceChildren(...s.docs.map(d=>{const c=d.data(),n=c.name||'Onamik '+d.id.slice(0,4),b=el('button','row'+(c.unread?' new':''),n);
-      b.append(el('small','',c.last));b.onclick=()=>{$('title').textContent=n;$('sub').textContent='Reply din';$('back').hidden=false;open(d.id)};return b}));
-  },fail);
+  stop();chat=null;meta={};view='inbox';chats=null;render();let first=true;
+  subs.push(db.collection('chats').orderBy('updated','desc').limit(200).onSnapshot(s=>{chats=s.docs;if(!first&&s.docChanges().some(c=>c.type!=='removed'&&c.doc.data().unread))beep();first=false;render()},fail));
 }
-$('f').onsubmit=async e=>{
-  e.preventDefault();const text=$('t').value.trim();if(!text||!chat)return;$('t').value='';
-  const ref=db.collection('chats').doc(chat),batch=db.batch(),head={last:text.slice(0,100),updated:now(),unread:!admin};
-  if(!admin){head.name=$('name').value.trim();try{localStorage.setItem('n',head.name)}catch(x){}}
-  batch.set(ref,head,{merge:true});batch.set(ref.collection('msgs').doc(),{text,from:admin?'admin':'user',at:now()});
-  try{await batch.commit()}catch(x){$('t').value=text;alert('Message jay ni, abar cheshta korun.')}
-};
+async function send(text,img){
+  if(!chat||sending||(!text&&!img))return;sending=true;
+  const head={last:img?'📷':text.slice(0,100),updated:now(),unread:!admin};
+  if(!admin){head.name=$('name').value.trim();put('n',head.name)}
+  const b=db.batch(),m={text,from:admin?'admin':'user',at:now()};if(img)m.img=img;
+  b.set(doc(chat),head,{merge:true});b.set(doc(chat).collection('msgs').doc(),m);
+  const typed=$('t').value;if(!img)$('t').value='';
+  try{await b.commit()}catch(e){if(!img)$('t').value=typed;toast(T(meta.blocked?'blocked':'fail'))}
+  sending=false;
+}
+$('f').onsubmit=e=>{e.preventDefault();send($('t').value.trim())};
 $('t').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('f').requestSubmit()}};
-$('back').onclick=inbox;$('out').onclick=()=>auth.signOut();addEventListener('hashchange',()=>location.reload());
-if(admin){
-  $('name').hidden=true;$('f').hidden=true;
-  auth.onAuthStateChanged(u=>{
-    const ok=u&&u.emailVerified&&u.email.toLowerCase()===window.OWNER;$('out').hidden=!u;
-    if(ok)return inbox();
-    if(stop)stop();$('f').hidden=true;$('back').hidden=true;$('title').textContent='Admin';
-    const b=el('button','go empty',u?'Ei account admin na. Onno account din':'Google diye Admin login');b.style.color='#fff';
-    b.onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).catch(()=>auth.signInWithRedirect(p))};
-    $('list').replaceChildren(b);
-  });
-}else{
-  try{$('name').value=localStorage.getItem('n')||''}catch(x){}
-  auth.onAuthStateChanged(u=>{if(u)open(u.uid);else auth.signInAnonymously().catch(fail)});
-}
+$('pic').onclick=()=>$('file').click();
+$('file').onchange=()=>{const f=$('file').files[0];$('file').value='';if(!f)return;const i=new Image(),u=URL.createObjectURL(f);i.onerror=()=>toast(T('fail'));
+  i.onload=()=>{const k=Math.min(1,1000/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);let q=.8,d=c.toDataURL('image/jpeg',q);while(d.length>600000&&q>.2)d=c.toDataURL('image/jpeg',q-=.15);send('',d)};i.src=u};
+$('lang').onclick=()=>{lang=lang==='bn'?'en':'bn';put('lang',lang);render()};
+$('theme').onclick=()=>{root.dataset.t=root.dataset.t==='dark'?'light':'dark';put('t',root.dataset.t)};
+$('color').onclick=()=>{root.dataset.p=root.dataset.p==='sky'?'coffee':'sky';put('p',root.dataset.p)};
+$('search').oninput=render;$('unread').onclick=()=>{onlyNew=!onlyNew;render()};
+$('back').onclick=inbox;$('out').onclick=()=>auth.signOut();
+$('block').onclick=()=>doc(chat).update({blocked:!meta.blocked}).catch(()=>toast(T('err')));
+let armed=0;$('del').onclick=async()=>{if(Date.now()-armed>4000){armed=Date.now();$('del').textContent=T('sure');return}
+  const id=chat;stop();try{let s;do{s=await doc(id).collection('msgs').limit(100).get();const b=db.batch();s.docs.forEach(d=>b.delete(d.ref));await b.commit()}while(s.size===100);await doc(id).delete();inbox()}catch(e){fail(e)}};
+$('set').onclick=()=>{$('sName').value=cfg.name||'Tashrif Ahammed';$('sStatus').value=cfg.status||'';$('sWelcome').value=cfg.welcome||'';$('dlg').returnValue='';$('dlg').showModal()};
+$('dlg').onclose=()=>{if($('dlg').returnValue==='ok')db.doc('config/public').set({name:$('sName').value.trim(),status:$('sStatus').value.trim(),welcome:$('sWelcome').value.trim()}).catch(()=>toast(T('err')))};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){document.title='Message Tashrif';markSeen()}});
+addEventListener('hashchange',()=>location.reload());
+let cfgSub;const watchCfg=()=>{if(cfgSub)cfgSub();cfgSub=db.doc('config/public').onSnapshot(s=>{cfg=s.data()||{};render()},()=>{})};
+$('name').value=get('n','');render();
+auth.onAuthStateChanged(u=>{
+  if(u)watchCfg();
+  if(!admin){if(u)open(u.uid);else auth.signInAnonymously().catch(fail);return}
+  if(u&&u.emailVerified&&u.email.toLowerCase()===window.OWNER)inbox();else{stop();view='login';render()}
+});
 </script></body></html>
