@@ -1,0 +1,78 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<title>Tashrif ke message korun</title><meta name="theme-color" content="#0284c7">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230284c7'/%3E%3Cpath d='M7 9h18v12H14l-5 4v-4H7z' fill='white'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f0f7fc;--card:#fff;--ink:#102a3a;--mut:#5d7583;--line:#d6e6f0;--a:#0369a1;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0b151c;--card:#13222c;--ink:#e6f1f8;--mut:#8ea6b4;--line:#233946;--a:#0284c7}}
+*{box-sizing:border-box;margin:0}html,body{height:100%}body{font:16px/1.45 system-ui,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--ink)}
+#app{max-width:560px;height:100%;margin:auto;display:flex;flex-direction:column;background:var(--card)}
+header{display:flex;gap:10px;align-items:center;padding:12px 14px;background:var(--a);color:#fff}header div{flex:1}header small{display:block;opacity:.85}
+header button{background:none;border:1px solid #fff8;color:#fff}
+button,input,textarea{font:inherit;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
+button{cursor:pointer}.go{background:var(--a);color:#fff;border:0}
+#list{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:82%;padding:9px 13px;border-radius:16px;background:var(--bg);border:1px solid var(--line);align-self:flex-start;white-space:pre-wrap;overflow-wrap:anywhere}
+.m.me{align-self:flex-end;background:var(--a);color:#fff;border:0}.m small{display:block;font-size:11px;opacity:.7}
+.row{text-align:left;width:100%}.row small{display:block;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.new{border:2px solid var(--a);font-weight:700}
+.empty{margin:auto;text-align:center;color:var(--mut)}
+#name{margin:8px 10px 0}form{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line)}textarea{flex:1;resize:none}[hidden]{display:none!important}
+</style></head><body><div id="app">
+<header><button id="back" hidden>←</button><div><b id="title">Tashrif Ahammed</b><small id="sub">Login lagbe na, sorasori message din</small></div><button id="out" hidden>Logout</button></header>
+<input id="name" maxlength="40" placeholder="Apnar nam (na dileo cholbe)">
+<div id="list"><div class="empty">Ektu opekkha korun...</div></div>
+<form id="f"><textarea id="t" rows="1" maxlength="1000" placeholder="Message likhun..." aria-label="Message"></textarea><button class="go" id="send" disabled>Pathan</button></form>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="config.js"></script>
+<script>
+const $=id=>document.getElementById(id),admin=location.hash==='#admin';
+const app=admin?firebase.initializeApp(window.FB,'admin'):firebase.initializeApp(window.FB);
+const auth=app.auth(),db=app.firestore(),now=()=>firebase.firestore.FieldValue.serverTimestamp();
+let chat=null,stop=null;
+function el(tag,cls,text){const e=document.createElement(tag);e.className=cls;e.textContent=text||'';return e}
+function empty(text){$('list').replaceChildren(el('div','empty',text))}
+function fail(e){console.error(e);empty('Somossa hoyeche. Internet check kore page reload korun.')}
+function open(id){
+  if(stop)stop();chat=id;$('f').hidden=false;$('send').disabled=false;
+  stop=db.collection('chats').doc(id).collection('msgs').orderBy('at').limitToLast(200).onSnapshot(s=>{
+    if(s.empty)return empty('Ja bolte chan likhe pathan. Reply ekhanei pabEN.'.replace('pabEN','paben'));
+    $('list').replaceChildren(...s.docs.map(d=>{const m=d.data(),b=el('div','m'+((m.from==='admin')===admin?' me':''),m.text);
+      const at=m.at?m.at.toDate():new Date();b.append(el('small','',(m.from==='admin'?'Tashrif · ':'')+at.toLocaleString([],{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})));return b}));
+    $('list').scrollTop=$('list').scrollHeight;
+    if(admin)db.collection('chats').doc(id).update({unread:false}).catch(()=>{});
+  },fail);
+}
+function inbox(){
+  if(stop)stop();chat=null;$('f').hidden=true;$('back').hidden=true;$('title').textContent='Inbox';$('sub').textContent='Sob message';
+  stop=db.collection('chats').orderBy('updated','desc').limit(200).onSnapshot(s=>{
+    if(s.empty)return empty('Ekhono kono message ase ni.');
+    $('list').replaceChildren(...s.docs.map(d=>{const c=d.data(),n=c.name||'Onamik '+d.id.slice(0,4),b=el('button','row'+(c.unread?' new':''),n);
+      b.append(el('small','',c.last));b.onclick=()=>{$('title').textContent=n;$('sub').textContent='Reply din';$('back').hidden=false;open(d.id)};return b}));
+  },fail);
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();const text=$('t').value.trim();if(!text||!chat)return;$('t').value='';
+  const ref=db.collection('chats').doc(chat),batch=db.batch(),head={last:text.slice(0,100),updated:now(),unread:!admin};
+  if(!admin){head.name=$('name').value.trim();try{localStorage.setItem('n',head.name)}catch(x){}}
+  batch.set(ref,head,{merge:true});batch.set(ref.collection('msgs').doc(),{text,from:admin?'admin':'user',at:now()});
+  try{await batch.commit()}catch(x){$('t').value=text;alert('Message jay ni, abar cheshta korun.')}
+};
+$('t').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&matchMedia('(pointer:fine)').matches){e.preventDefault();$('f').requestSubmit()}};
+$('back').onclick=inbox;$('out').onclick=()=>auth.signOut();addEventListener('hashchange',()=>location.reload());
+if(admin){
+  $('name').hidden=true;$('f').hidden=true;
+  auth.onAuthStateChanged(u=>{
+    const ok=u&&u.emailVerified&&u.email.toLowerCase()===window.OWNER;$('out').hidden=!u;
+    if(ok)return inbox();
+    if(stop)stop();$('f').hidden=true;$('back').hidden=true;$('title').textContent='Admin';
+    const b=el('button','go empty',u?'Ei account admin na. Onno account din':'Google diye Admin login');b.style.color='#fff';
+    b.onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});auth.signInWithPopup(p).catch(()=>auth.signInWithRedirect(p))};
+    $('list').replaceChildren(b);
+  });
+}else{
+  try{$('name').value=localStorage.getItem('n')||''}catch(x){}
+  auth.onAuthStateChanged(u=>{if(u)open(u.uid);else auth.signInAnonymously().catch(fail)});
+}
+</script></body></html>
